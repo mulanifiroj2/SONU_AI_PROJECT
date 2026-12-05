@@ -3,8 +3,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const HOST = '127.0.0.1';
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
@@ -195,8 +194,8 @@ const server = http.createServer((req, res) => {
   send(res, 404, { error: 'Not found.' });
 });
 
-server.listen(PORT, HOST, () => {
-  console.log('SONU AI server: http://' + HOST + ':' + PORT);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log('SONU AI server listening on port ' + PORT);
   console.log('AI provider: Gemini');
   console.log('Gemini model: ' + GEMINI_MODEL);
   console.log('API key configured: ' + Boolean(GEMINI_API_KEY));
