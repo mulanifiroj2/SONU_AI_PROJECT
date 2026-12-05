@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>SONU AI – Beyond Intelligence</title>
+<style>
+:root{--bg:#09090d;--panel:#121219;--panel2:#191921;--line:#2c2c36;--red:#ff2948;--red2:#b20d2c;--muted:#a0a0ad;--white:#f5f5f7;--green:#72e7a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#43111e 0%,#151018 34%,var(--bg) 72%);color:var(--white);font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:#0b0b10ed;padding:22px 15px;display:flex;flex-direction:column;gap:23px}.brand{display:flex;align-items:center;gap:10px;padding:2px 8px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#ff5a70,#9b001e);display:grid;place-items:center;font-size:19px;font-weight:900;box-shadow:0 0 25px #ff29483b}.brand strong{font-size:16px;letter-spacing:1.5px}.brand small{display:block;color:#9a9aa6;font-size:9px;letter-spacing:2px}.group-title{color:#70707c;font-size:10px;letter-spacing:1.8px;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:4px}.nav button{border:1px solid transparent;background:transparent;color:#aeadb8;text-align:left;padding:10px 11px;border-radius:10px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#291019;border-color:#642333;color:#fff}.nav .symbol{color:#ff6077;width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.userbox{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:11px;display:flex;gap:9px;align-items:center}.avatar{width:33px;height:33px;border-radius:50%;background:#37121d;color:#ff91a1;display:grid;place-items:center;font-weight:800}.userbox small{display:block;color:var(--muted);font-size:10px}.main{width:100%;max-width:1500px;margin:auto;padding:25px clamp(16px,4vw,52px) 40px}.mobilebar{display:none}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:1px;margin-bottom:26px}.status{color:var(--green);border:1px solid #28583d;background:#10251a;border-radius:30px;padding:6px 11px;font-size:10px}.page{display:none}.page.active{display:block}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;margin:30px 0 34px}.eyebrow{color:#ff7285;font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.02;letter-spacing:-2.4px;margin:13px 0}.hero h1 span{color:var(--red)}.hero p{color:#aaaab5;max-width:570px;line-height:1.7}.primary{background:linear-gradient(110deg,#ff3654,#b70e2b);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:750;box-shadow:0 8px 25px #e51e4030}.secondary{background:#1a1a22;border:1px solid #3a3a45;color:#eee;border-radius:10px;padding:10px 14px;margin-left:7px}.corewrap{display:grid;place-items:center;min-height:235px;position:relative}.orbit{width:205px;height:205px;border:1px solid #76283a;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 70px #e51e401c,inset 0 0 50px #e51e4010}.orbit:before,.orbit:after{content:"";position:absolute;inset:15px;border:1px dashed #923348;border-radius:50%;animation:spin 25s linear infinite}.orbit:after{inset:-12px;animation-direction:reverse;animation-duration:40s;border-color:#492631}.core{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff8392,#e51e40 40%,#52091b);box-shadow:0 0 50px #ff294877;font-size:23px;font-weight:900;letter-spacing:2px}.coretag{position:absolute;bottom:0;background:#160b10;border:1px solid #5c1d2b;border-radius:30px;padding:5px 12px;font-size:9px;color:#ff91a0;letter-spacing:2px}@keyframes spin{to{transform:rotate(360deg)}}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:26px 0 13px}.sectionhead h2{font-size:16px;margin:0}.sectionhead small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.tile{background:linear-gradient(145deg,#191921,#101015);border:1px solid var(--line);border-radius:14px;padding:15px;min-height:118px;cursor:pointer;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#923348;box-shadow:0 12px 28px #0005}.tile-icon{width:35px;height:35px;border-radius:10px;background:#30111b;color:#ff7185;display:grid;place-items:center;font-size:18px;margin-bottom:10px}.tile b{font-size:12px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:14px}.panel{background:#121219;border:1px solid var(--line);border-radius:14px;padding:17px}.panel h3{font-size:14px;margin:0 0 10px}.muted{color:var(--muted)}.promptrow{display:flex;gap:7px;margin-top:12px;padding:7px;background:#09090d;border:1px solid #363640;border-radius:11px}.promptrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:6px}.promptrow button{border:0;border-radius:8px;background:var(--red);color:white;padding:8px 13px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{background:#1b1b23;color:#bbb;border:1px solid #383842;border-radius:20px;padding:5px 9px;font-size:10px}.task{padding:9px 0;border-bottom:1px solid #292932;font-size:11px}.task:last-child{border:0}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px}.task small{float:right;color:var(--muted)}.foot{font-size:10px;color:#777;margin-top:14px}.page-title{font-size:28px;letter-spacing:-.7px;margin:0 0 5px}.page-desc{color:var(--muted);margin:0 0 20px}.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{width:100%;background:#09090e;border:1px solid #373742;border-radius:10px;padding:11px;color:#eee;outline:none}.field:focus{border-color:#a43a50}textarea.field{min-height:170px;resize:vertical}.fieldlabel{display:block;color:#c9c9d1;font-size:11px;margin:12px 0 6px}.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#09090e;border:1px solid #33333d;border-radius:10px;padding:12px;min-height:90px;color:#d8d8df;font:12px/1.5 ui-monospace,monospace}.notice{border:1px solid #5c4523;background:#211b10;color:#e9d6a6;border-radius:11px;padding:11px;font-size:11px;margin:12px 0}.chatlog{height:280px;overflow:auto;background:#09090e;border:1px solid #33333d;border-radius:11px;padding:12px}.bubble{padding:10px 12px;border-radius:11px;margin:7px 0;max-width:90%;font-size:12px}.bubble.user{background:#35121d;margin-left:auto}.bubble.ai{background:#1a1a23;color:#ddd}.module-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.module-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:13px}.module-card b{font-size:12px}.module-card p{font-size:10px;color:var(--muted);margin:5px 0 0}.mobile-nav{display:none}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.module-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.layout{display:block}.sidebar{display:none}.main{padding:15px 13px 85px}.mobilebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.top{margin-bottom:13px}.hero{grid-template-columns:1fr;margin:18px 0 25px}.corewrap{grid-row:1;min-height:185px}.orbit{width:160px;height:160px}.core{width:90px;height:90px;font-size:19px}.hero h1{font-size:42px}.hero p{font-size:12px}.grid{gap:8px}.tile{padding:12px;min-height:108px}.workgrid{grid-template-columns:1fr}.module-list{grid-template-columns:1fr 1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0d0d13f5;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobile-nav button{border:0;background:none;color:#aaa;font-size:9px;display:grid;gap:3px;justify-items:center}.mobile-nav span{font-size:17px;color:#ff647a}.secondary{margin-left:4px}.page-title{font-size:24px}}
+</style></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">S</div><div><strong>SONU AI</strong><small>BEYOND INTELLIGENCE</small></div></div>
+ <div><div class="group-title">WORKSPACE</div><nav class="nav">
+ <button class="active" data-page="home"><span class="symbol">⌘</span>Command Center</button>
+ <button data-page="chat"><span class="symbol">◉</span>AI Chat</button>
+ <button data-page="coding"><span class="symbol">⌨</span>Coding Studio</button>
+ <button data-page="debug"><span class="symbol">⌁</span>Debug Center</button>
+ <button data-page="apk"><span class="symbol">▣</span>APK Builder</button>
+ <button data-page="files"><span class="symbol">▤</span>File Intelligence</button>
+ <button data-page="research"><span class="symbol">◎</span>Web Research</button></nav></div>
+ <div><div class="group-title">INTELLIGENCE</div><nav class="nav">
+ <button data-page="mission"><span class="symbol">✦</span>Mission Room</button>
+ <button data-page="memory"><span class="symbol">◈</span>AI Memory</button>
+ <button data-page="tools"><span class="symbol">⌘</span>Decoder Lab</button>
+ <button data-page="settings"><span class="symbol">⚙</span>Settings</button></nav></div>
+ <div class="side-bottom"><div class="userbox"><div class="avatar">S</div><div><b style="font-size:11px">Personal Workspace</b><small>Prototype · Local tools</small></div></div></div>
+</aside>
+<main class="main">
+ <div class="mobilebar"><div class="brand" style="padding:0"><div class="logo">S</div><div><strong>SONU AI</strong><small>BEYOND INTELLIGENCE</small></div></div><span class="status">● READY</span></div>
+ <div class="top"><span>WORKSPACE / <b id="crumb">COMMAND CENTER</b></span><span class="status">● INTERFACE READY</span></div>
+
+ <section class="page active" id="page-home">
+  <div class="hero"><div><div class="eyebrow">YOUR PERSONAL INTELLIGENCE</div><h1>Think bigger.<br><span>Build smarter.</span></h1><p>One command center for coding, debugging, research and building your next big idea. Your projects. Your tools. Your AI.</p><button class="primary" onclick="go('mission')">＋ Start a mission</button><button class="secondary" onclick="go('coding')">Open Coding Studio ↗</button></div><div class="corewrap"><div class="orbit"><div class="core">SONU</div><div class="coretag">BEYOND INTELLIGENCE</div></div></div></div>
+  <div class="sectionhead"><h2>Intelligence modules</h2><small>Choose a workspace</small></div>
+  <div class="grid">
+   <div class="tile" onclick="go('coding')"><div class="tile-icon">⌨</div><b>Coding Studio</b><small>Generate · Explain · Refactor</small></div>
+   <div class="tile" onclick="go('debug')"><div class="tile-icon">⌁</div><b>Debug Center</b><small>Inspect errors · Suggest fixes</small></div>
+   <div class="tile" onclick="go('apk')"><div class="tile-icon">▣</div><b>APK Builder</b><small>Project · Build · Artifacts</small></div>
+   <div class="tile" onclick="go('files')"><div class="tile-icon">▤</div><b>File Intelligence</b><small>Read · Analyze · Organize</small></div>
+   <div class="tile" onclick="go('research')"><div class="tile-icon">◎</div><b>Web Research</b><small>Find facts · Sources</small></div>
+   <div class="tile" onclick="go('mission')"><div class="tile-icon">✦</div><b>Mission Room</b><small>Plan · Execute · Track</small></div>
+   <div class="tile" onclick="go('memory')"><div class="tile-icon">◈</div><b>AI Memory</b><small>Project notes · Preferences</small></div>
+   <div class="tile" onclick="go('tools')"><div class="tile-icon">⌘</div><b>Decoder Lab</b><small>Base64 · JSON · Text tools</small></div>
+  </div>
+  <div class="lower"><div class="panel"><h3>Start with a command</h3><div class="muted" style="font-size:11px">AI connection is the next integration step. You can explore the local tools now.</div><div class="promptrow"><input id="homePrompt" placeholder="e.g. Plan a hotel billing app..." onkeydown="if(event.key==='Enter')draftMission()"><button onclick="draftMission()">Plan ↗</button></div><div id="homeNotice" class="foot">This prototype does not yet send prompts to an AI model.</div></div><div class="panel"><h3>Mission Room</h3><div class="task"><span class="dot"></span>Project workspace created <small>Ready</small></div><div class="task"><span class="dot" style="background:#555"></span>Connect AI model <small>Next</small></div><div class="task"><span class="dot" style="background:#555"></span>Connect secure build runner <small>Pending</small></div></div></div>
+ </section>
+
+ <section class="page" id="page-chat"><h1 class="page-title">AI Chat</h1><p class="page-desc">Your Hindi, Marathi and English assistant workspace.</p><div class="notice" id="aiStatus">Local Qwen AI connection: checking…</div><div class="chatlog" id="chatlog"><div class="bubble ai">Namaste! Main SONU AI hoon. Qwen local AI se powered. Apna sawaal bhejo.</div></div><div class="promptrow"><input id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')chatDraft()"><button onclick="chatDraft()">Send</button></div></section>
+
+ <section class="page" id="page-coding"><h1 class="page-title">Coding Studio</h1><p class="page-desc">A workspace for code drafts, explanations and project planning.</p><div class="notice">Live AI code generation and execution require the secure backend. The editor below is a local draft pad.</div><label class="fieldlabel">Language</label><select class="field" id="language"><option>JavaScript</option><option>Python</option><option>HTML</option><option>CSS</option><option>Kotlin</option><option>Java</option><option>JSON</option></select><label class="fieldlabel">Code editor</label><textarea class="field" id="codeEditor" placeholder="// Paste or write code here..."></textarea><div class="tool-actions"><button class="primary" onclick="copyCode()">Copy code</button><button class="secondary" onclick="downloadCode()">Download file</button><button class="secondary" onclick="clearCode()">Clear</button></div><div id="codeMsg" class="foot"></div></section>
+
+ <section class="page" id="page-debug"><h1 class="page-title">Debug Center</h1><p class="page-desc">Collect errors and prepare them for diagnosis.</p><div class="notice">Automatic AI debugging will activate after connecting the AI backend. This page currently stores no data on a server.</div><label class="fieldlabel">Paste error log</label><textarea class="field" id="errorLog" placeholder="Paste Gradle, Android Studio, JavaScript or Python error here..."></textarea><div class="tool-actions"><button class="primary" onclick="copyError()">Copy error log</button><button class="secondary" onclick="document.getElementById('errorLog').value=''">Clear</button></div><div id="debugMsg" class="foot"></div></section>
+
+ <section class="page" id="page-apk"><h1 class="page-title">APK Builder</h1><p class="page-desc">Plan and track Android builds from one place.</p><div class="notice">A website cannot compile an APK by itself. We will connect a secure build runner such as GitHub Actions. No APK is being built from this preview.</div><div class="panel"><h3>Build setup checklist</h3><div class="task">Android project source available <small>Required</small></div><div class="task">Gradle configuration valid <small>Required</small></div><div class="task">Build workflow connected <small>Not connected</small></div><div class="task">APK artifact download <small>Not connected</small></div><label class="fieldlabel">GitHub repository URL (for future setup)</label><input class="field" id="repoUrl" placeholder="https://github.com/username/project"><div class="tool-actions"><button class="primary" onclick="saveRepo()">Save in this browser</button></div><div id="repoMsg" class="foot"></div></div></section>
+
+ <section class="page" id="page-files"><h1 class="page-title">File Intelligence</h1><p class="page-desc">Select a local text file to inspect it in your browser.</p><div class="notice">This local preview can read selected text files. PDF, DOCX and ZIP analysis need dedicated parsers/backend integration.</div><input class="field" type="file" id="localFile" accept=".txt,.md,.json,.js,.html,.css,.py,.kt,.java,.xml"><div class="tool-actions"><button class="primary" onclick="readLocalFile()">Read selected file</button></div><pre class="output" id="fileOutput">Selected file content will appear here.</pre></section>
+
+ <section class="page" id="page-research"><h1 class="page-title">Web Research</h1><p class="page-desc">A dedicated place for research queries and sourced answers.</p><div class="notice">Live web search is not connected in this prototype. Search integration will be added to the backend so results can include source links.</div><div class="promptrow"><input id="researchQuery" placeholder="What do you want to research?"><button onclick="draftResearch()">Prepare</button></div><pre class="output" id="researchOutput">Research requests will be prepared here.</pre></section>
+
+ <section class="page" id="page-mission"><h1 class="page-title">Mission Room</h1><p class="page-desc">Break a big goal into clear steps and track progress.</p><div class="panel"><label class="fieldlabel">Mission title</label><input class="field" id="missionTitle" placeholder="e.g. Build Hotel Sewa billing app"><div class="tool-actions"><button class="primary" onclick="addMission()">Create mission</button></div><div id="missionList" style="margin-top:12px"><div class="muted" style="font-size:12px">No missions created yet.</div></div></div></section>
+
+ <section class="page" id="page-memory"><h1 class="page-title">AI Memory</h1><p class="page-desc">Save project notes locally in this browser for this prototype.</p><div class="notice">This is browser-local memory, not a synced AI memory. Cloud sync and user controls will be added with the backend.</div><textarea class="field" id="memoryText" placeholder="Project notes, preferences, important decisions..."></textarea><div class="tool-actions"><button class="primary" onclick="saveMemory()">Save note</button><button class="secondary" onclick="loadMemory()">Load saved note</button></div><div id="memoryMsg" class="foot"></div></section>
+
+ <section class="page" id="page-tools"><h1 class="page-title">Decoder Lab</h1><p class="page-desc">Useful local encoding and data-format utilities.</p><div class="workgrid"><div class="panel"><h3>Base64 Encoder / Decoder</h3><textarea class="field" id="baseInput" placeholder="Enter text or Base64..."></textarea><div class="tool-actions"><button class="primary" onclick="baseEncode()">Encode</button><button class="secondary" onclick="baseDecode()">Decode</button></div><pre class="output" id="baseOutput" style="margin-top:10px">Result appears here.</pre></div><div class="panel"><h3>JSON Formatter / Validator</h3><textarea class="field" id="jsonInput" placeholder='{"name":"SONU AI"}'></textarea><div class="tool-actions"><button class="primary" onclick="formatJSON()">Format & validate</button></div><pre class="output" id="jsonOutput" style="margin-top:10px">JSON result appears here.</pre></div></div></section>
+
+ <section class="page" id="page-settings"><h1 class="page-title">Settings</h1><p class="page-desc">SONU AI identity and prototype preferences.</p><div class="panel"><div class="task">Product name <small>SONU AI</small></div><div class="task">Tagline <small>Beyond Intelligence</small></div><div class="task">Theme <small>Black + Red Premium</small></div><div class="task">Current version <small>Website foundation v1</small></div><div class="notice">Before public launch, add authentication, server-side API key storage, access controls, rate limits and privacy policy.</div></div></section>
+ <div class="foot">SONU AI – BEYOND INTELLIGENCE · BLACK / RED EDITION · WEBSITE FOUNDATION V1</div>
+</main></div>
+<nav class="mobile-nav"><button onclick="go('home')"><span>⌂</span>Home</button><button onclick="go('chat')"><span>◉</span>Chat</button><button onclick="go('coding')"><span>⌨</span>Code</button><button onclick="go('apk')"><span>▣</span>APK</button><button onclick="go('tools')"><span>⌘</span>Tools</button></nav>
+<script>
+fetch('/api/health').then(r=>r.json()).then(d=>{const el=document.getElementById('aiStatus');if(el)el.textContent=d.ok?'SONU AI connected· '+d.model+' · Local on this laptop':'Qwen connection unavailable';}).catch(()=>{const el=document.getElementById('aiStatus');if(el)el.textContent='Backend not running. Start SONU AI using start.bat.'});
+const titles={home:'COMMAND CENTER',chat:'AI CHAT',coding:'CODING STUDIO',debug:'DEBUG CENTER',apk:'APK BUILDER',files:'FILE INTELLIGENCE',research:'WEB RESEARCH',mission:'MISSION ROOM',memory:'AI MEMORY',tools:'DECODER LAB',settings:'SETTINGS'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=titles[id]||id.toUpperCase();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function draftMission(){let v=document.getElementById('homePrompt').value.trim();if(!v)return;document.getElementById('homeNotice').textContent='Mission idea saved in this screen: '+v+'. Connect AI backend to generate an execution plan.';document.getElementById('missionTitle').value=v;go('mission')}
+
+
+async function chatDraft(){
+  const i = document.getElementById('chatInput');
+  const v = i.value.trim();
+  if(!v) return;
+
+  const log = document.getElementById('chatlog');
+
+  const b = document.createElement('div');
+  b.className = 'bubble user';
+  b.textContent = v;
+  log.appendChild(b);
+  i.value = '';
+
+  const a = document.createElement('div');
+  a.className = 'bubble ai';
+  a.textContent = 'SONU AI soch raha hai...';
+  log.appendChild(a);
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({message:v})
+    });
+
+    const data = await r.json();
+
+    if(!r.ok) throw new Error(data.error || 'Request failed');
+
+    const reply =
+      data.reply ||
+      data.message?.content ||
+      data.response ||
+      '';
+
+    a.textContent = reply.trim() || 'Model se khaali jawab mila.';
+  } catch(e) {
+    a.textContent = 'Connection error: ' + e.message;
+  }
+
+  log.scrollTop = log.scrollHeight;
+}
+
+function copyCode(){let v=document.getElementById('codeEditor').value;navigator.clipboard?.writeText(v).then(()=>document.getElementById('codeMsg').textContent='Code copied.').catch(()=>document.getElementById('codeMsg').textContent='Clipboard permission unavailable.')}
+function downloadCode(){let v=document.getElementById('codeEditor').value;if(!v)return;let ext={JavaScript:'js',Python:'py',HTML:'html',CSS:'css',Kotlin:'kt',Java:'java',JSON:'json'}[document.getElementById('language').value]||'txt';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/plain'}));a.download='sonu-code.'+ext;a.click();URL.revokeObjectURL(a.href);document.getElementById('codeMsg').textContent='Code file downloaded.'}
+function clearCode(){document.getElementById('codeEditor').value='';document.getElementById('codeMsg').textContent='Editor cleared.'}
+function copyError(){let v=document.getElementById('errorLog').value;navigator.clipboard?.writeText(v).then(()=>document.getElementById('debugMsg').textContent='Error log copied.').catch(()=>document.getElementById('debugMsg').textContent='Clipboard permission unavailable.')}
+function saveRepo(){let v=document.getElementById('repoUrl').value;localStorage.setItem('sonu_repo',v);document.getElementById('repoMsg').textContent='Repository URL saved in this browser.'}
+function readLocalFile(){let f=document.getElementById('localFile').files[0];if(!f)return;let r=new FileReader();r.onload=()=>document.getElementById('fileOutput').textContent=r.result;r.readAsText(f)}
+function draftResearch(){let q=document.getElementById('researchQuery').value.trim();document.getElementById('researchOutput').textContent=q?'Research request prepared: '+q+'\\nLive search connector is not connected yet.':'Enter a research question first.'}
+function addMission(){let v=document.getElementById('missionTitle').value.trim();if(!v)return;let d=document.createElement('div');d.className='task';d.textContent=v+' — Draft';let s=document.createElement('small');s.textContent='Created';d.appendChild(s);document.getElementById('missionList').appendChild(d);document.getElementById('missionTitle').value=''}
+function saveMemory(){localStorage.setItem('sonu_local_memory',document.getElementById('memoryText').value);document.getElementById('memoryMsg').textContent='Note saved in this browser only.'}
+function loadMemory(){document.getElementById('memoryText').value=localStorage.getItem('sonu_local_memory')||'';document.getElementById('memoryMsg').textContent='Loaded local note.'}
+function baseEncode(){try{document.getElementById('baseOutput').textContent=btoa(unescape(encodeURIComponent(document.getElementById('baseInput').value)))}catch(e){document.getElementById('baseOutput').textContent='Could not encode input.'}}
+function baseDecode(){try{document.getElementById('baseOutput').textContent=decodeURIComponent(escape(atob(document.getElementById('baseInput').value.trim())))}catch(e){document.getElementById('baseOutput').textContent='Invalid Base64 input.'}}
+function formatJSON(){try{document.getElementById('jsonOutput').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonInput').value),null,2)}catch(e){document.getElementById('jsonOutput').textContent='Invalid JSON: '+e.message}}
+</script></body></html>
