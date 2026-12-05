@@ -70,6 +70,12 @@ const server = http.createServer((req, res) => {
       try {
         const parsed = JSON.parse(body || '{}');
         const message = parsed.message;
+        const history = Array.isArray(parsed.history)
+  ? parsed.history.slice(-18).map(item => ({
+      role: item.role === 'model' ? 'model' : 'user',
+      parts: [{ text: String(item.text || '').slice(0, 12000) }]
+    })).filter(item => item.parts[0].text.trim())
+  : [];
 
         if (!message || !message.trim()) {
           return send(res, 400, {
@@ -97,10 +103,13 @@ const server = http.createServer((req, res) => {
             systemInstruction: {
               parts: [{ text: SYSTEM_PROMPT }]
             },
-            contents: [{
-              role: 'user',
-              parts: [{ text: message }]
-            }],
+         contents: [
+  ...history,
+  {
+    role: 'user',
+    parts: [{ text: message }]
+  }
+],
             generationConfig: {
               temperature: 0.3,
               maxOutputTokens: 2048
