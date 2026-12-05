@@ -80,7 +80,7 @@ function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function draftMission(){let v=document.getElementById('homePrompt').value.trim();if(!v)return;document.getElementById('homeNotice').textContent='Mission idea saved in this screen: '+v+'. Connect AI backend to generate an execution plan.';document.getElementById('missionTitle').value=v;go('mission')}
 
-
+const chatHistory = JSON.parse(localStorage.getItem('sonu_chat_history') || '[]');
 async function chatDraft(){
   const i = document.getElementById('chatInput');
   const v = i.value.trim();
@@ -92,6 +92,8 @@ async function chatDraft(){
   b.className = 'bubble user';
   b.textContent = v;
   log.appendChild(b);
+ chatHistory.push({ role: 'user', text: v });
+ localStorage.setItem('sonu_chat_history', JSON.stringify(chatHistory));
   i.value = '';
 
   const a = document.createElement('div');
@@ -104,7 +106,10 @@ async function chatDraft(){
     const r = await fetch('/api/chat', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({message:v})
+      body: JSON.stringify({
+  message: v,
+  history: chatHistory.slice(0, -1)
+})
     });
 
     const data = await r.json();
@@ -118,6 +123,9 @@ async function chatDraft(){
       '';
 
     a.textContent = reply.trim() || 'Model se khaali jawab mila.';
+   chatHistory.push({ role: 'model', text: reply.trim() });
+localStorage.setItem('sonu_chat_history', JSON.stringify(chatHistory));
+ 
   } catch(e) {
     a.textContent = 'Connection error: ' + e.message;
   }
