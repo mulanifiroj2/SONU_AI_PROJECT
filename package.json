@@ -1,0 +1,12 @@
+{
+  "name": "sonu-ai-project",
+  "version": "1.0.0",
+  "description": "SONU AI - Beyond Intelligence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
