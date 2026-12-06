@@ -146,4 +146,7 @@ function loadMemory(){document.getElementById('memoryText').value=localStorage.g
 function baseEncode(){try{document.getElementById('baseOutput').textContent=btoa(unescape(encodeURIComponent(document.getElementById('baseInput').value)))}catch(e){document.getElementById('baseOutput').textContent='Could not encode input.'}}
 function baseDecode(){try{document.getElementById('baseOutput').textContent=decodeURIComponent(escape(atob(document.getElementById('baseInput').value.trim())))}catch(e){document.getElementById('baseOutput').textContent='Invalid Base64 input.'}}
 function formatJSON(){try{document.getElementById('jsonOutput').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonInput').value),null,2)}catch(e){document.getElementById('jsonOutput').textContent='Invalid JSON: '+e.message}}
-</script></body></html>
+</script>
+</body>
+</html>
+ 
