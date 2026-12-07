@@ -51,7 +51,13 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.layout{display:
   <div class="lower"><div class="panel"><h3>Start with a command</h3><div class="muted" style="font-size:11px">AI connection is the next integration step. You can explore the local tools now.</div><div class="promptrow"><input id="homePrompt" placeholder="e.g. Plan a hotel billing app..." onkeydown="if(event.key==='Enter')draftMission()"><button onclick="draftMission()">Plan ↗</button></div><div id="homeNotice" class="foot">This prototype does not yet send prompts to an AI model.</div></div><div class="panel"><h3>Mission Room</h3><div class="task"><span class="dot"></span>Project workspace created <small>Ready</small></div><div class="task"><span class="dot" style="background:#555"></span>Connect AI model <small>Next</small></div><div class="task"><span class="dot" style="background:#555"></span>Connect secure build runner <small>Pending</small></div></div></div>
  </section>
 
- <section class="page" id="page-chat"><h1 class="page-title">AI Chat</h1><p class="page-desc">Your Hindi, Marathi and English assistant workspace.</p><div class="notice" id="aiStatus">Local Qwen AI connection: checking…</div><div class="chatlog" id="chatlog"><div class="bubble ai">Namaste! Main SONU AI hoon. Qwen local AI se powered. Apna sawaal bhejo.</div></div><div class="promptrow"><input id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')chatDraft()"><button onclick="chatDraft()">Send</button></div></section>
+ <section class="page" id="page-chat"><h1 class="page-title">AI Chat</h1><p class="page-desc">Your Hindi, Marathi and English assistant workspace.</p><div class="notice" id="aiStatus">SONU AI connection: checking…</div>
+<div class="panel" style="margin:12px 0;padding:14px">
+  <div id="authStatus" style="color:var(--muted);margin-bottom:10px">Sign in with Google to sync your chat history.</div>
+  <button class="primary" id="googleSignInBtn" onclick="signInWithGoogle()">Continue with Google</button>
+  <button class="secondary" id="googleSignOutBtn" onclick="signOutGoogle()" style="display:none">Sign out</button>
+</div>
+<div class="chatlog" id="chatlog"><div class="bubble ai">Namaste! Main SONU AI hoon. Apna sawaal bhejo.</div></div><div class="promptrow"><input id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')chatDraft()"><button onclick="chatDraft()">Send</button></div></section>
 
  <section class="page" id="page-coding"><h1 class="page-title">Coding Studio</h1><p class="page-desc">A workspace for code drafts, explanations and project planning.</p><div class="notice">Live AI code generation and execution require the secure backend. The editor below is a local draft pad.</div><label class="fieldlabel">Language</label><select class="field" id="language"><option>JavaScript</option><option>Python</option><option>HTML</option><option>CSS</option><option>Kotlin</option><option>Java</option><option>JSON</option></select><label class="fieldlabel">Code editor</label><textarea class="field" id="codeEditor" placeholder="// Paste or write code here..."></textarea><div class="tool-actions"><button class="primary" onclick="copyCode()">Copy code</button><button class="secondary" onclick="downloadCode()">Download file</button><button class="secondary" onclick="clearCode()">Clear</button></div><div id="codeMsg" class="foot"></div></section>
 
@@ -73,14 +79,106 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.layout{display:
  <div class="foot">SONU AI – BEYOND INTELLIGENCE · BLACK / RED EDITION · WEBSITE FOUNDATION V1</div>
 </main></div>
 <nav class="mobile-nav"><button onclick="go('home')"><span>⌂</span>Home</button><button onclick="go('chat')"><span>◉</span>Chat</button><button onclick="go('coding')"><span>⌨</span>Code</button><button onclick="go('apk')"><span>▣</span>APK</button><button onclick="go('tools')"><span>⌘</span>Tools</button></nav>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 fetch('/api/health').then(r=>r.json()).then(d=>{const el=document.getElementById('aiStatus');if(el)el.textContent=d.ok?'SONU AI connected· '+d.model+' · Cloud Server':'SONU AI connection unavailable';}).catch(()=>{const el=document.getElementById('aiStatus');if(el)el.textContent='Backend not running. Start SONU AI using start.bat.'});
+// Firebase + Google login + per-user cloud chat history
+const firebaseConfig = {
+  apiKey: "AIzaSyCIWaU8GDITrRjiFvEEOtvGK_XTUpCrU_o",
+  authDomain: "sonu-ai-ea0e3.firebaseapp.com",
+  databaseURL: "https://sonu-ai-ea0e3-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sonu-ai-ea0e3",
+  storageBucket: "sonu-ai-ea0e3.firebasestorage.app",
+  messagingSenderId: "329662679963",
+  appId: "1:329662679963:web:920c30aa951ea214306f3e"
+};
+
+firebase.initializeApp(firebaseConfig);
+const sonuAuth = firebase.auth();
+const sonuDb = firebase.database();
+let sonuCurrentUser = null;
+
+async function signInWithGoogle() {
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await sonuAuth.signInWithPopup(provider);
+  } catch (error) {
+    if (error.code === 'auth/popup-blocked' || error.code === 'auth/popup-closed-by-user') {
+      try {
+        await sonuAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+      } catch (redirectError) {
+        alert('Google sign-in error: ' + redirectError.message);
+      }
+    } else {
+      alert('Google sign-in error: ' + error.message);
+    }
+  }
+}
+
+async function signOutGoogle() {
+  try { await sonuAuth.signOut(); }
+  catch (error) { alert('Sign-out error: ' + error.message); }
+}
+
+async function saveCloudChat() {
+  if (!sonuCurrentUser) return;
+  try {
+    await sonuDb.ref('users/' + sonuCurrentUser.uid + '/chatHistory').set(chatHistory.slice(-100));
+  } catch (error) {
+    console.error('Cloud chat save failed:', error);
+  }
+}
+
+async function loadCloudChat() {
+  if (!sonuCurrentUser) return;
+  try {
+    const snap = await sonuDb.ref('users/' + sonuCurrentUser.uid + '/chatHistory').once('value');
+    const saved = snap.val();
+    if (Array.isArray(saved) && saved.length) {
+      chatHistory = saved.slice(-100);
+      localStorage.setItem('sonu_chat_history', JSON.stringify(chatHistory));
+      const log = document.getElementById('chatlog');
+      log.innerHTML = '<div class="bubble ai">Namaste! Main SONU AI hoon. Aapki chat history sync ho gayi hai.</div>';
+      chatHistory.forEach(item => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble ' + (item.role === 'user' ? 'user' : 'ai');
+        bubble.textContent = item.text || '';
+        log.appendChild(bubble);
+      });
+      log.scrollTop = log.scrollHeight;
+    } else if (chatHistory.length) {
+      await saveCloudChat();
+    }
+  } catch (error) {
+    console.error('Cloud chat load failed:', error);
+  }
+}
+
+sonuAuth.getRedirectResult().catch(error => console.error('Google redirect result:', error));
+sonuAuth.onAuthStateChanged(async user => {
+  sonuCurrentUser = user;
+  const status = document.getElementById('authStatus');
+  const login = document.getElementById('googleSignInBtn');
+  const logout = document.getElementById('googleSignOutBtn');
+  if (user) {
+    status.textContent = 'Signed in as ' + (user.displayName || user.email);
+    login.style.display = 'none';
+    logout.style.display = 'inline-block';
+    await loadCloudChat();
+  } else {
+    status.textContent = 'Not signed in. Sign in with Google to sync chats.';
+    login.style.display = 'inline-block';
+    logout.style.display = 'none';
+  }
+});
 const titles={home:'COMMAND CENTER',chat:'AI CHAT',coding:'CODING STUDIO',debug:'DEBUG CENTER',apk:'APK BUILDER',files:'FILE INTELLIGENCE',research:'WEB RESEARCH',mission:'MISSION ROOM',memory:'AI MEMORY',tools:'DECODER LAB',settings:'SETTINGS'};
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=titles[id]||id.toUpperCase();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function draftMission(){let v=document.getElementById('homePrompt').value.trim();if(!v)return;document.getElementById('homeNotice').textContent='Mission idea saved in this screen: '+v+'. Connect AI backend to generate an execution plan.';document.getElementById('missionTitle').value=v;go('mission')}
 
-const chatHistory = JSON.parse(localStorage.getItem('sonu_chat_history') || '[]');
+let chatHistory = JSON.parse(localStorage.getItem('sonu_chat_history') || '[]');
 async function chatDraft(){
   const i = document.getElementById('chatInput');
   const v = i.value.trim();
@@ -94,6 +192,7 @@ async function chatDraft(){
   log.appendChild(b);
  chatHistory.push({ role: 'user', text: v });
  localStorage.setItem('sonu_chat_history', JSON.stringify(chatHistory));
+  await saveCloudChat();
   i.value = '';
 
   const a = document.createElement('div');
@@ -125,6 +224,7 @@ async function chatDraft(){
     a.textContent = reply.trim() || 'Model se khaali jawab mila.';
    chatHistory.push({ role: 'model', text: reply.trim() });
 localStorage.setItem('sonu_chat_history', JSON.stringify(chatHistory));
+    await saveCloudChat();
  
   } catch(e) {
     a.textContent = 'Connection error: ' + e.message;
@@ -146,7 +246,7 @@ function loadMemory(){document.getElementById('memoryText').value=localStorage.g
 function baseEncode(){try{document.getElementById('baseOutput').textContent=btoa(unescape(encodeURIComponent(document.getElementById('baseInput').value)))}catch(e){document.getElementById('baseOutput').textContent='Could not encode input.'}}
 function baseDecode(){try{document.getElementById('baseOutput').textContent=decodeURIComponent(escape(atob(document.getElementById('baseInput').value.trim())))}catch(e){document.getElementById('baseOutput').textContent='Invalid Base64 input.'}}
 function formatJSON(){try{document.getElementById('jsonOutput').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonInput').value),null,2)}catch(e){document.getElementById('jsonOutput').textContent='Invalid JSON: '+e.message}}
+
 </script>
 </body>
 </html>
- 
