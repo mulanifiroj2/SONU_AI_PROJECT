@@ -239,7 +239,53 @@ function clearCode(){document.getElementById('codeEditor').value='';document.get
 function copyError(){let v=document.getElementById('errorLog').value;navigator.clipboard?.writeText(v).then(()=>document.getElementById('debugMsg').textContent='Error log copied.').catch(()=>document.getElementById('debugMsg').textContent='Clipboard permission unavailable.')}
 function saveRepo(){let v=document.getElementById('repoUrl').value;localStorage.setItem('sonu_repo',v);document.getElementById('repoMsg').textContent='Repository URL saved in this browser.'}
 function readLocalFile(){let f=document.getElementById('localFile').files[0];if(!f)return;let r=new FileReader();r.onload=()=>document.getElementById('fileOutput').textContent=r.result;r.readAsText(f)}
-function draftResearch(){let q=document.getElementById('researchQuery').value.trim();document.getElementById('researchOutput').textContent=q?'Research request prepared: '+q+'\\nLive search connector is not connected yet.':'Enter a research question first.'}
+async function draftResearch() {
+  const q = document.getElementById('researchQuery').value.trim();
+  const out = document.getElementById('researchOutput');
+
+  if (!q) {
+    out.textContent = 'Enter a research question first.';
+    return;
+  }
+
+  out.textContent = 'SONU AI is searching the web...';
+
+  try {
+    const response = await fetch('/api/research', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: q })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Research failed');
+    }
+
+    out.textContent = (data.answer || 'Search results:') + '\n\nSOURCES:\n';
+
+    (data.results || []).forEach((item, index) => {
+      out.appendChild(document.createTextNode(
+        '\n' + (index + 1) + '. ' + item.title + '\n'
+      ));
+
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = item.url;
+      out.appendChild(link);
+
+      out.appendChild(document.createTextNode(
+        '\n' + item.content + '\n'
+      ));
+    });
+
+  } catch (error) {
+    out.textContent = 'Research error: ' + error.message;
+  }
+}
 function addMission(){let v=document.getElementById('missionTitle').value.trim();if(!v)return;let d=document.createElement('div');d.className='task';d.textContent=v+' — Draft';let s=document.createElement('small');s.textContent='Created';d.appendChild(s);document.getElementById('missionList').appendChild(d);document.getElementById('missionTitle').value=''}
 function saveMemory(){localStorage.setItem('sonu_local_memory',document.getElementById('memoryText').value);document.getElementById('memoryMsg').textContent='Note saved in this browser only.'}
 function loadMemory(){document.getElementById('memoryText').value=localStorage.getItem('sonu_local_memory')||'';document.getElementById('memoryMsg').textContent='Loaded local note.'}
