@@ -294,5 +294,130 @@ function baseDecode(){try{document.getElementById('baseOutput').textContent=deco
 function formatJSON(){try{document.getElementById('jsonOutput').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonInput').value),null,2)}catch(e){document.getElementById('jsonOutput').textContent='Invalid JSON: '+e.message}}
 
 </script>
+ 
+<script>
+/* SONU CONNECT - First UI Version */
+(function () {
+  const style = document.createElement('style');
+  style.textContent = `
+    .connect-layout{display:grid;grid-template-columns:minmax(250px,.8fr) 1.5fr;gap:14px;min-height:440px}
+    .connect-panel{background:#121219;border:1px solid #2c2c36;border-radius:14px;overflow:hidden}
+    .connect-head{padding:15px;border-bottom:1px solid #2c2c36}
+    .connect-head h2{margin:0;font-size:17px}
+    .connect-head small{color:#a0a0ad}
+    .connect-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px}
+    .connect-tabs button{background:#191921;border:1px solid #383842;color:#aaa;padding:9px;border-radius:8px}
+    .connect-tabs button.active{background:#35121d;border-color:#ff2948;color:white}
+    .connect-search{padding:10px}
+    .connect-search input{width:100%;padding:11px;background:#09090e;border:1px solid #373742;border-radius:9px;color:white}
+    .connect-empty{padding:35px 15px;text-align:center;color:#a0a0ad;font-size:12px}
+    .connect-empty b{display:block;color:white;font-size:15px;margin:9px}
+    .connect-welcome{min-height:420px;display:grid;place-items:center;text-align:center;padding:25px}
+    .connect-welcome .symbol{font-size:48px;color:#ff2948}
+    .connect-welcome h2{margin:12px 0 5px}
+    .connect-welcome p{color:#a0a0ad;max-width:350px}
+    .connect-info{margin-top:13px;padding:11px;background:#211b10;border:1px solid #5c4523;border-radius:10px;color:#e9d6a6;font-size:11px}
+    @media(max-width:680px){.connect-layout{grid-template-columns:1fr}.connect-welcome{min-height:250px}}
+  `;
+  document.head.appendChild(style);
+
+  const sidebar = document.querySelector('.sidebar .nav');
+  if (sidebar && !document.querySelector('[data-page="connect"]')) {
+    const button = document.createElement('button');
+    button.dataset.page = 'connect';
+    button.innerHTML = '<span class="symbol">✉</span>SONU CONNECT';
+    sidebar.appendChild(button);
+    button.addEventListener('click', () => go('connect'));
+  }
+
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (mobileNav && !mobileNav.querySelector('.connect-mobile')) {
+    const button = document.createElement('button');
+    button.className = 'connect-mobile';
+    button.innerHTML = '<span>✉</span>Connect';
+    button.onclick = () => go('connect');
+    mobileNav.appendChild(button);
+  }
+
+  const main = document.querySelector('.main');
+  if (!main || document.getElementById('page-connect')) return;
+
+  main.insertAdjacentHTML('beforeend', `
+    <section class="page" id="page-connect">
+      <h1 class="page-title">SONU CONNECT</h1>
+      <p class="page-desc">Connect with people. Chat privately. Share moments.</p>
+
+      <div class="connect-layout">
+        <div class="connect-panel">
+          <div class="connect-head">
+            <h2>Messages</h2>
+            <small id="connectAccount">Checking account...</small>
+          </div>
+
+          <div class="connect-tabs">
+            <button class="active" data-connect="chats">Chats</button>
+            <button data-connect="contacts">Contacts</button>
+            <button data-connect="requests">Requests</button>
+          </div>
+
+          <div class="connect-search">
+            <input id="connectSearch" placeholder="Search people or chats..." />
+          </div>
+
+          <div id="connectList" class="connect-empty">
+            <div style="font-size:32px;color:#ff2948">✉</div>
+            <b>No conversations yet</b>
+            Your conversations will appear here.
+          </div>
+        </div>
+
+        <div class="connect-panel">
+          <div class="connect-welcome">
+            <div>
+              <div class="symbol">◉</div>
+              <h2>Welcome to SONU CONNECT</h2>
+              <p>Private conversations, contact requests and file sharing — all in one place.</p>
+              <div class="chips" style="justify-content:center">
+                <span class="chip">Text chat</span>
+                <span class="chip">Photos & files</span>
+                <span class="chip">Voice notes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connect-info">
+        First version: interface only. Real messaging will be connected after secure Firebase permissions are configured.
+      </div>
+    </section>
+  `);
+
+  const tabMessages = {
+    chats: '<div style="font-size:32px;color:#ff2948">✉</div><b>No conversations yet</b>Your accepted conversations will appear here.',
+    contacts: '<div style="font-size:32px;color:#ff2948">♙</div><b>No contacts yet</b>Your contacts will appear here.',
+    requests: '<div style="font-size:32px;color:#ff2948">↔</div><b>No requests yet</b>Incoming chat requests will appear here.'
+  };
+
+  document.querySelectorAll('[data-connect]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-connect]').forEach(tab => tab.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById('connectList').innerHTML =
+        tabMessages[button.dataset.connect];
+    });
+  });
+
+  if (typeof sonuAuth !== 'undefined') {
+    sonuAuth.onAuthStateChanged(user => {
+      const label = document.getElementById('connectAccount');
+      if (label) label.textContent = user
+        ? 'Signed in · ' + (user.displayName || 'SONU AI member')
+        : 'Sign in to start connecting';
+    });
+  }
+})();
+</script>
 </body>
 </html>
+
